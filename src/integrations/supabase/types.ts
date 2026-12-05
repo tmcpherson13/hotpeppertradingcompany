@@ -10,7 +10,7 @@ export type Database = {
   // Allows to automatically instantiate createClient with right options
   // instead of createClient<Database, { PostgrestVersion: 'XX' }>(URL, KEY)
   __InternalSupabase: {
-    PostgrestVersion: "14.1"
+    PostgrestVersion: "14.5"
   }
   public: {
     Tables: {
@@ -248,6 +248,33 @@ export type Database = {
         }
         Relationships: []
       }
+      pepper_catalog: {
+        Row: {
+          fail_count: number
+          id: string
+          in_stock: boolean
+          last_attempt_at: string | null
+          last_error: string | null
+          name: string
+        }
+        Insert: {
+          fail_count?: number
+          id: string
+          in_stock?: boolean
+          last_attempt_at?: string | null
+          last_error?: string | null
+          name: string
+        }
+        Update: {
+          fail_count?: number
+          id?: string
+          in_stock?: boolean
+          last_attempt_at?: string | null
+          last_error?: string | null
+          name?: string
+        }
+        Relationships: []
+      }
       pepper_enrichment_queue: {
         Row: {
           auto_approved: boolean | null
@@ -314,6 +341,54 @@ export type Database = {
           reviewed_by?: string | null
           source_citations?: Json | null
           status?: string
+        }
+        Relationships: []
+      }
+      pepper_expansion_meta: {
+        Row: {
+          alternate_names: string[] | null
+          heat_level: string | null
+          id: string
+          name: string | null
+          origin: string | null
+          pepper_type: string | null
+          region: string | null
+          scientific_name: string | null
+          scoville_max: number | null
+          scoville_min: number | null
+          species: string | null
+          variant_label: string | null
+          variant_of: string | null
+        }
+        Insert: {
+          alternate_names?: string[] | null
+          heat_level?: string | null
+          id: string
+          name?: string | null
+          origin?: string | null
+          pepper_type?: string | null
+          region?: string | null
+          scientific_name?: string | null
+          scoville_max?: number | null
+          scoville_min?: number | null
+          species?: string | null
+          variant_label?: string | null
+          variant_of?: string | null
+        }
+        Update: {
+          alternate_names?: string[] | null
+          heat_level?: string | null
+          id?: string
+          name?: string | null
+          origin?: string | null
+          pepper_type?: string | null
+          region?: string | null
+          scientific_name?: string | null
+          scoville_max?: number | null
+          scoville_min?: number | null
+          species?: string | null
+          variant_label?: string | null
+          variant_of?: string | null
         }
         Relationships: []
       }
@@ -397,6 +472,13 @@ export type Database = {
           trade_route: string | null
           updated_at: string | null
           updated_by: string | null
+          image_author: string | null
+          image_license: string | null
+          image_source_url: string | null
+          image_url: string | null
+          pepper_type: string | null
+          variant_label: string | null
+          variant_of: string | null
         }
         Insert: {
           aroma_notes?: string | null
@@ -415,6 +497,13 @@ export type Database = {
           trade_route?: string | null
           updated_at?: string | null
           updated_by?: string | null
+          image_author?: string | null
+          image_license?: string | null
+          image_source_url?: string | null
+          image_url?: string | null
+          pepper_type?: string | null
+          variant_label?: string | null
+          variant_of?: string | null
         }
         Update: {
           aroma_notes?: string | null
@@ -433,6 +522,13 @@ export type Database = {
           trade_route?: string | null
           updated_at?: string | null
           updated_by?: string | null
+          image_author?: string | null
+          image_license?: string | null
+          image_source_url?: string | null
+          image_url?: string | null
+          pepper_type?: string | null
+          variant_label?: string | null
+          variant_of?: string | null
         }
         Relationships: []
       }
@@ -469,6 +565,120 @@ export type Database = {
           raw_content?: string | null
           source_type?: string
           urls?: Json | null
+        }
+        Relationships: []
+      }
+      peppers: {
+        Row: {
+          alternate_names: string[] | null
+          aroma_notes: string[] | null
+          created_at: string
+          created_by: string | null
+          culinary_uses: string[] | null
+          data_source: string
+          description: string | null
+          enrichment_version: number
+          flavor_notes: string[] | null
+          gallery: Json | null
+          heat_level: string
+          historical_notes: string | null
+          id: string
+          image_url: string | null
+          in_stock: boolean
+          name: string
+          origin: string
+          pairings: string[] | null
+          pepper_type: string | null
+          region: string
+          scientific_name: string
+          scoville_max: number
+          scoville_min: number
+          scoville_source: string | null
+          source_citations: Json | null
+          species: string
+          status: string
+          trade_route: string | null
+          trade_route_tags: string[] | null
+          updated_at: string
+          updated_by: string | null
+          variant_label: string | null
+          variant_of: string | null
+          verified: boolean
+          year_introduced: number | null
+        }
+        Insert: {
+          alternate_names?: string[] | null
+          aroma_notes?: string[] | null
+          created_at?: string
+          created_by?: string | null
+          culinary_uses?: string[] | null
+          data_source?: string
+          description?: string | null
+          enrichment_version?: number
+          flavor_notes?: string[] | null
+          gallery?: Json | null
+          heat_level: string
+          historical_notes?: string | null
+          id: string
+          image_url?: string | null
+          in_stock?: boolean
+          name: string
+          origin: string
+          pairings?: string[] | null
+          pepper_type?: string | null
+          region: string
+          scientific_name: string
+          scoville_max?: number
+          scoville_min?: number
+          scoville_source?: string | null
+          source_citations?: Json | null
+          species: string
+          status?: string
+          trade_route?: string | null
+          trade_route_tags?: string[] | null
+          updated_at?: string
+          updated_by?: string | null
+          variant_label?: string | null
+          variant_of?: string | null
+          verified?: boolean
+          year_introduced?: number | null
+        }
+        Update: {
+          alternate_names?: string[] | null
+          aroma_notes?: string[] | null
+          created_at?: string
+          created_by?: string | null
+          culinary_uses?: string[] | null
+          data_source?: string
+          description?: string | null
+          enrichment_version?: number
+          flavor_notes?: string[] | null
+          gallery?: Json | null
+          heat_level?: string
+          historical_notes?: string | null
+          id?: string
+          image_url?: string | null
+          in_stock?: boolean
+          name?: string
+          origin?: string
+          pairings?: string[] | null
+          pepper_type?: string | null
+          region?: string
+          scientific_name?: string
+          scoville_max?: number
+          scoville_min?: number
+          scoville_source?: string | null
+          source_citations?: Json | null
+          species?: string
+          status?: string
+          trade_route?: string | null
+          trade_route_tags?: string[] | null
+          updated_at?: string
+          updated_by?: string | null
+          variant_label?: string | null
+          variant_of?: string | null
+          verified?: boolean
+          year_introduced?: number | null
         }
         Relationships: []
       }
@@ -609,6 +819,10 @@ export type Database = {
           _user_id: string
         }
         Returns: boolean
+      }
+      promote_expansion_peppers: {
+        Args: Record<PropertyKey, never>
+        Returns: number
       }
     }
     Enums: {
