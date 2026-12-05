@@ -1,4 +1,5 @@
 import { useState, useEffect, useMemo, useCallback } from "react";
+import { STORE_OPEN } from "@/lib/storeStatus";
 import { Header } from "@/components/layout/Header";
 import { SEO } from '@/components/SEO';
 import { Footer } from "@/components/layout/Footer";
@@ -245,6 +246,11 @@ export default function TradingPost() {
         
         <div className="container mx-auto px-4 relative z-10">
           <div className="text-center max-w-3xl mx-auto">
+            {!STORE_OPEN && (
+              <div className="inline-block mb-6 px-6 py-2 border-2 border-pepper-red bg-pepper-red/10 text-pepper-red font-heading uppercase tracking-[0.2em] text-sm md:text-base">
+                Coming Soon · Browse our blends now, ordering opens shortly
+              </div>
+            )}
             <h1 className="font-blackpearl text-5xl md:text-7xl text-ink mb-4">The Trading Post</h1>
             <p className="text-lg text-ink/70 font-heading max-w-2xl mx-auto mb-6">
               Purveyors of artisan hot pepper flake blends—curated consortiums ranging from our 3-cultivar Regional selections to our flagship 5-cultivar Journeys—alongside single-origin cultivars for the discerning palate

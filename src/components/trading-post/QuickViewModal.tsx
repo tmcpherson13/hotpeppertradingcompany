@@ -1,4 +1,5 @@
 import { ShopifyProduct, CartItem } from '@/lib/shopify';
+import { STORE_OPEN } from "@/lib/storeStatus";
 import { useCartStore } from '@/stores/cartStore';
 import { Button } from '@/components/ui/button';
 import {
@@ -120,7 +121,7 @@ export function QuickViewModal({ product, isOpen, onClose }: QuickViewModalProps
               <div className="flex gap-3">
                 <Button
                   onClick={handleAddToCart}
-                  disabled={!defaultVariant?.availableForSale}
+                  disabled={!STORE_OPEN || !defaultVariant?.availableForSale}
                   className={`
                     flex-1 font-heading uppercase tracking-wider text-xs transition-all
                     ${isAdded 
@@ -137,7 +138,7 @@ export function QuickViewModal({ product, isOpen, onClose }: QuickViewModalProps
                   ) : (
                     <>
                       <ShoppingCart className="w-4 h-4 mr-2" />
-                      Add to Cart
+                      {STORE_OPEN ? 'Add to Cart' : 'Coming Soon'}
                     </>
                   )}
                 </Button>

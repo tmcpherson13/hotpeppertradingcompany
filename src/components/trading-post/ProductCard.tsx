@@ -1,4 +1,5 @@
 import { ShopifyProduct, CartItem } from "@/lib/shopify";
+import { STORE_OPEN } from "@/lib/storeStatus";
 import { useCartStore } from "@/stores/cartStore";
 import { Button } from "@/components/ui/button";
 import { ShoppingCart, Check, Heart, Eye } from "lucide-react";
@@ -178,7 +179,7 @@ export function ProductCard({ product, onQuickView }: ProductCardProps) {
           <Button
             size="sm"
             onClick={handleAddToCart}
-            disabled={!defaultVariant?.availableForSale}
+            disabled={!STORE_OPEN || !defaultVariant?.availableForSale}
             className={`
               font-heading uppercase tracking-wider text-xs transition-all
               ${isAdded 
@@ -195,7 +196,7 @@ export function ProductCard({ product, onQuickView }: ProductCardProps) {
             ) : (
               <>
                 <ShoppingCart className="w-3 h-3 mr-1" />
-                Add to Cart
+                {STORE_OPEN ? 'Add to Cart' : 'Coming Soon'}
               </>
             )}
           </Button>

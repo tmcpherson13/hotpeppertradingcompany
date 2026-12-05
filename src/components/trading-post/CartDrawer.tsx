@@ -1,4 +1,5 @@
 import { useState } from "react";
+import { STORE_OPEN } from "@/lib/storeStatus";
 import { Button } from "@/components/ui/button";
 import { Badge } from "@/components/ui/badge";
 import {
@@ -28,6 +29,7 @@ export function CartDrawer() {
   const totalPrice = getTotalPrice();
 
   const handleCheckout = async () => {
+    if (!STORE_OPEN) return;
     try {
       const checkoutUrl = await createCheckout();
       if (checkoutUrl) {
@@ -144,7 +146,7 @@ export function CartDrawer() {
                   onClick={handleCheckout}
                   className="w-full bg-gold hover:bg-gold/90 text-ink font-heading uppercase tracking-wider" 
                   size="lg"
-                  disabled={items.length === 0 || isLoading}
+                  disabled={!STORE_OPEN || items.length === 0 || isLoading}
                 >
                   {isLoading ? (
                     <>
@@ -154,7 +156,7 @@ export function CartDrawer() {
                   ) : (
                     <>
                       <ExternalLink className="w-4 h-4 mr-2" />
-                      Proceed to Checkout
+                      {STORE_OPEN ? 'Proceed to Checkout' : 'Checkout Coming Soon'}
                     </>
                   )}
                 </Button>

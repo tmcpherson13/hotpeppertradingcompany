@@ -1,4 +1,5 @@
 import { create } from 'zustand';
+import { STORE_OPEN } from "@/lib/storeStatus";
 import { persist, createJSONStorage } from 'zustand/middleware';
 import { CartItem, createStorefrontCheckout } from '@/lib/shopify';
 
@@ -27,6 +28,7 @@ export const useCartStore = create<CartStore>()(
       isLoading: false,
 
       addItem: (item) => {
+        if (!STORE_OPEN) return;
         const { items } = get();
         const existingItem = items.find(i => i.variantId === item.variantId);
         

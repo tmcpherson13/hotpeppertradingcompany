@@ -1,4 +1,5 @@
 import { Header } from '@/components/layout/Header';
+import { STORE_OPEN } from "@/lib/storeStatus";
 import { SEO } from '@/components/SEO';
 import { Footer } from '@/components/layout/Footer';
 import { useWishlist } from '@/hooks/useWishlist';
@@ -163,7 +164,7 @@ export default function Wishlist() {
                       <Button
                         size="sm"
                         onClick={() => handleAddToCart(item)}
-                        disabled={addingToCart === item.product_id}
+                        disabled={!STORE_OPEN || addingToCart === item.product_id}
                         className="flex-1 bg-pepper-red hover:bg-pepper-red/90 text-parchment font-heading uppercase tracking-wider text-xs"
                       >
                         {addingToCart === item.product_id ? (
@@ -171,7 +172,7 @@ export default function Wishlist() {
                         ) : (
                           <>
                             <ShoppingCart className="w-3 h-3 mr-1" />
-                            Add to Cart
+                            {STORE_OPEN ? 'Add to Cart' : 'Coming Soon'}
                           </>
                         )}
                       </Button>
